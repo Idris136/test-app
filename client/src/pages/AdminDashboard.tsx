@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axiosInstance from '../api/axios';
 import Layout from '../components/Layout';
-import '../styles/RolePage.css';
+import styles from '../styles/RolePage.module.scss';
 
 interface AdminStats {
   totalUsers: number;
@@ -32,7 +32,7 @@ const AdminDashboard: React.FC = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="loading">Загрузка...</div>
+        <div className={styles.loading}>Загрузка...</div>
       </Layout>
     );
   }
@@ -40,39 +40,39 @@ const AdminDashboard: React.FC = () => {
   if (error) {
     return (
       <Layout>
-        <div className="error">{error}</div>
+        <div className={styles.error}>{error}</div>
       </Layout>
     );
   }
 
   return (
     <Layout>
-      <div className="role-page">
-        <h1 className="page-title">Панель администратора</h1>
+      <div className={styles.rolePage}>
+        <h1 className={styles.pageTitle}>Панель администратора</h1>
 
-        <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-icon">👥</div>
-            <div className="stat-value">{stats?.totalUsers}</div>
-            <div className="stat-label">Всего пользователей</div>
+        <div className={styles.statsGrid}>
+          <div className={styles.statCard}>
+            <div className={styles.statIcon}>👥</div>
+            <div className={styles.statValue}>{stats?.totalUsers}</div>
+            <div className={styles.statLabel}>Всего пользователей</div>
           </div>
 
-          <div className="stat-card">
-            <div className="stat-icon">🏢</div>
-            <div className="stat-value">{stats?.totalObjects}</div>
-            <div className="stat-label">Объектов недвижимости</div>
+          <div className={styles.statCard}>
+            <div className={styles.statIcon}>🏢</div>
+            <div className={styles.statValue}>{stats?.totalObjects}</div>
+            <div className={styles.statLabel}>Объектов недвижимости</div>
           </div>
 
-          <div className="stat-card">
-            <div className="stat-icon">💰</div>
-            <div className="stat-value">
+          <div className={styles.statCard}>
+            <div className={styles.statIcon}>💰</div>
+            <div className={styles.statValue}>
               {stats?.totalRevenue.toLocaleString('ru-RU')} ₽
             </div>
-            <div className="stat-label">Общий доход</div>
+            <div className={styles.statLabel}>Общий доход</div>
           </div>
         </div>
 
-        <div className="content-section">
+        <div className={styles.contentSection}>
           <h2>Управление системой</h2>
           <p>
             Как администратор, у вас есть полный доступ ко всем функциям системы:

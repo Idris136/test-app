@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { loginRequest } from '../redux/actions/auth.actions';
 import type { RootState } from '../redux/reducers';
 import { useAppDispatch } from '../redux/store';
-import '../styles/LoginPage.css';
+import styles from '../styles/LoginPage.module.scss';
 
 const LoginPage: React.FC = () => {
   const [email, setEmail] = useState('');
@@ -32,12 +32,12 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="login-page">
-      <div className="login-container">
-        <h1 className="login-title">Вход в систему</h1>
+    <div className={styles.loginPage}>
+      <div className={styles.loginContainer}>
+        <h1 className={styles.loginTitle}>Вход в систему</h1>
 
-        <form onSubmit={handleSubmit} className="login-form">
-          <div className="form-group">
+        <form onSubmit={handleSubmit} className={styles.loginForm}>
+          <div className={styles.formGroup}>
             <label htmlFor="email">Email:</label>
             <input
               type="email"
@@ -50,7 +50,7 @@ const LoginPage: React.FC = () => {
             />
           </div>
 
-          <div className="form-group">
+          <div className={styles.formGroup}>
             <label htmlFor="password">Пароль:</label>
             <input
               type="password"
@@ -63,14 +63,14 @@ const LoginPage: React.FC = () => {
             />
           </div>
 
-          {error && <div className="error-message">{error}</div>}
+          {error && <div className={styles.errorMessage}>{error}</div>}
 
-          <button type="submit" className="login-button" disabled={loading}>
+          <button type="submit" className={styles.loginButton} disabled={loading}>
             {loading ? 'Вход...' : 'Войти'}
           </button>
         </form>
 
-        <div className="test-accounts">
+        <div className={styles.testAccounts}>
           <h3>Тестовые аккаунты:</h3>
           <ul>
             <li>

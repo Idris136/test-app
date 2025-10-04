@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axiosInstance from '../api/axios';
 import Layout from '../components/Layout';
-import '../styles/RolePage.css';
+import styles from '../styles/RolePage.module.scss';
 
 interface Rental {
   id: number;
@@ -33,7 +33,7 @@ const ClientRentals: React.FC = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="loading">Загрузка...</div>
+        <div className={styles.loading}>Загрузка...</div>
       </Layout>
     );
   }
@@ -41,20 +41,20 @@ const ClientRentals: React.FC = () => {
   if (error) {
     return (
       <Layout>
-        <div className="error">{error}</div>
+        <div className={styles.error}>{error}</div>
       </Layout>
     );
   }
 
   return (
     <Layout>
-      <div className="role-page">
-        <h1 className="page-title">Моя аренда</h1>
+      <div className={styles.rolePage}>
+        <h1 className={styles.pageTitle}>Моя аренда</h1>
 
-        <div className="content-section">
+        <div className={styles.contentSection}>
           <h2>Информация об аренде</h2>
-          <div className="table-container">
-            <table className="data-table">
+          <div className={styles.tableContainer}>
+            <table className={styles.dataTable}>
               <thead>
                 <tr>
                   <th>ID</th>

@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
 import type { RootState } from '../redux/reducers';
 import { logoutRequest } from '../redux/actions/auth.actions';
-import '../styles/Layout.css';
+import styles from '../styles/Layout.module.scss';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -55,32 +55,32 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="layout">
-      <header className="header">
-        <div className="header-content">
-          <h1 className="logo">CRM Система</h1>
+    <div className={styles.layout}>
+      <header className={styles.header}>
+        <div className={styles.headerContent}>
+          <h1 className={styles.logo}>CRM Система</h1>
 
-          <nav className="navigation">
+          <nav className={styles.navigation}>
             {getNavigationLinks().map((link) => (
-              <Link key={link.path} to={link.path} className="nav-link">
+              <Link key={link.path} to={link.path} className={styles.navLink}>
                 {link.label}
               </Link>
             ))}
           </nav>
 
-          <div className="user-info">
-            <span className="user-name">{user?.name}</span>
-            <span className="user-role">{user && getRoleName(user.role)}</span>
-            <button onClick={handleLogout} className="logout-button">
+          <div className={styles.userInfo}>
+            <span className={styles.userName}>{user?.name}</span>
+            <span className={styles.userRole}>{user && getRoleName(user.role)}</span>
+            <button onClick={handleLogout} className={styles.logoutButton}>
               Выход
             </button>
           </div>
         </div>
       </header>
 
-      <main className="main-content">{children}</main>
+      <main className={styles.mainContent}>{children}</main>
 
-      <footer className="footer">
+      <footer className={styles.footer}>
         <p>&copy; 2025 Система систем. Все права защищены.</p>
       </footer>
     </div>

@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import type { RootState } from '../redux/reducers';
 import Layout from '../components/Layout';
-import '../styles/Dashboard.css';
+import styles from '../styles/Dashboard.module.scss';
 
 const Dashboard: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
@@ -46,42 +46,42 @@ const Dashboard: React.FC = () => {
 
   return (
     <Layout>
-      <div className="dashboard">
-        <div className="welcome-section">
-          <h1 className="welcome-title">
+      <div className={styles.dashboard}>
+        <div className={styles.welcomeSection}>
+          <h1 className={styles.welcomeTitle}>
             Добро пожаловать, {getRoleName(user.role)} {user.name}!
           </h1>
-          <p className="welcome-description">{getRoleDescription(user.role)}</p>
+          <p className={styles.welcomeDescription}>{getRoleDescription(user.role)}</p>
         </div>
 
-        <div className="user-details">
+        <div className={styles.userDetails}>
           <h2>Информация о профиле</h2>
-          <div className="details-grid">
-            <div className="detail-item">
-              <span className="detail-label">Имя:</span>
-              <span className="detail-value">{user.name}</span>
+          <div className={styles.detailsGrid}>
+            <div className={styles.detailItem}>
+              <span className={styles.detailLabel}>Имя:</span>
+              <span className={styles.detailValue}>{user.name}</span>
             </div>
-            <div className="detail-item">
-              <span className="detail-label">Email:</span>
-              <span className="detail-value">{user.email}</span>
+            <div className={styles.detailItem}>
+              <span className={styles.detailLabel}>Email:</span>
+              <span className={styles.detailValue}>{user.email}</span>
             </div>
-            <div className="detail-item">
-              <span className="detail-label">Роль:</span>
-              <span className="detail-value">{getRoleName(user.role)}</span>
+            <div className={styles.detailItem}>
+              <span className={styles.detailLabel}>Роль:</span>
+              <span className={styles.detailValue}>{getRoleName(user.role)}</span>
             </div>
             {user.organization && (
-              <div className="detail-item">
-                <span className="detail-label">Организация:</span>
-                <span className="detail-value">{user.organization}</span>
+              <div className={styles.detailItem}>
+                <span className={styles.detailLabel}>Организация:</span>
+                <span className={styles.detailValue}>{user.organization}</span>
               </div>
             )}
           </div>
         </div>
 
         {roleLink && (
-          <div className="action-section">
+          <div className={styles.actionSection}>
             <button
-              className="action-button"
+              className={styles.actionButton}
               onClick={() => navigate(roleLink.path)}
             >
               {roleLink.label}

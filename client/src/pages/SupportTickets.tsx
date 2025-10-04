@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import axiosInstance from '../api/axios';
 import Layout from '../components/Layout';
-import '../styles/RolePage.css';
+import styles from '../styles/RolePage.module.scss';
+import classNames from 'classnames';
 
 interface Ticket {
   id: number;
@@ -30,7 +31,10 @@ const SupportTickets: React.FC = () => {
   }, []);
 
   const getStatusBadge = (status: string) => {
-    const classes = status === 'open' ? 'status-badge open' : 'status-badge closed';
+    const classes = classNames(styles.statusBadge, {
+      [styles.open]: status === 'open',
+      [styles.closed]: status === 'closed'
+    });
     const text = status === 'open' ? 'Открыт' : 'Закрыт';
     return <span className={classes}>{text}</span>;
   };
@@ -38,7 +42,7 @@ const SupportTickets: React.FC = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="loading">Загрузка...</div>
+        <div className={styles.loading}>Загрузка...</div>
       </Layout>
     );
   }
@@ -46,20 +50,20 @@ const SupportTickets: React.FC = () => {
   if (error) {
     return (
       <Layout>
-        <div className="error">{error}</div>
+        <div className={styles.error}>{error}</div>
       </Layout>
     );
   }
 
   return (
     <Layout>
-      <div className="role-page">
-        <h1 className="page-title">Тикеты поддержки</h1>
+      <div className={styles.rolePage}>
+        <h1 className={styles.pageTitle}>Тикеты поддержки</h1>
 
-        <div className="content-section">
+        <div className={styles.contentSection}>
           <h2>Список тикетов</h2>
-          <div className="table-container">
-            <table className="data-table">
+          <div className={styles.tableContainer}>
+            <table className={styles.dataTable}>
               <thead>
                 <tr>
                   <th>ID</th>
