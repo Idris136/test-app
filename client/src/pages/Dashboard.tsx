@@ -5,7 +5,6 @@ import type { RootState } from '../redux/reducers';
 import Layout from '../components/Layout';
 import '../styles/Dashboard.css';
 
-// Общая страница приветствия для всех ролей
 const Dashboard: React.FC = () => {
   const { user } = useSelector((state: RootState) => state.auth);
   const navigate = useNavigate();

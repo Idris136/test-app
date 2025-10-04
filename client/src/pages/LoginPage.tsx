@@ -15,7 +15,6 @@ const LoginPage: React.FC = () => {
 
   const { isAuthenticated, loading, error } = useSelector((state: RootState) => state.auth);
 
-  // Редирект на главную если уже авторизован
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard');
@@ -25,7 +24,6 @@ const LoginPage: React.FC = () => {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Валидация
     if (!email || !password) {
       return;
     }

@@ -9,8 +9,6 @@ import '../styles/Layout.css';
 interface LayoutProps {
   children: React.ReactNode;
 }
-
-// Основной Layout с навигацией
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -21,7 +19,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     navigate('/login');
   };
 
-  // Получаем название роли для отображения
   const getRoleName = (role: string) => {
     const roles: Record<string, string> = {
       company_admin: 'Администратор',
@@ -32,7 +29,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     return roles[role] || role;
   };
 
-  // Навигация в зависимости от роли
   const getNavigationLinks = () => {
     if (!user) return [];
 
@@ -40,7 +36,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       { path: '/dashboard', label: 'Главная' },
     ];
 
-    // Роль-специфичные ссылки
     switch (user.role) {
       case 'company_admin':
         links.push({ path: '/admin/dashboard', label: 'Панель администратора' });
@@ -86,7 +81,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <main className="main-content">{children}</main>
 
       <footer className="footer">
-        <p>&copy; 2025 CRM Система. Все права защищены.</p>
+        <p>&copy; 2025 Система систем. Все права защищены.</p>
       </footer>
     </div>
   );

@@ -1,7 +1,6 @@
 import type { AuthState } from '../../types/auth.types';
 import * as types from '../types/auth.action.types';
 
-// Начальное состояние
 const initialState: AuthState = {
   user: null,
   token: localStorage.getItem('token'),
@@ -10,7 +9,6 @@ const initialState: AuthState = {
   error: null,
 };
 
-// Редьюсер для аутентификации
 const authReducer = (
   state: AuthState = initialState,
   action: types.AuthActionTypes

@@ -1,6 +1,5 @@
 import axios, { type AxiosInstance, type InternalAxiosRequestConfig, type AxiosResponse } from 'axios';
 
-// Создание экземпляра axios с базовой конфигурацией
 const axiosInstance: AxiosInstance = axios.create({
   baseURL: 'http://localhost:3001/api',
   timeout: 10000,
@@ -9,7 +8,6 @@ const axiosInstance: AxiosInstance = axios.create({
   },
 });
 
-// Интерцептор для добавления токена к каждому запросу
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = localStorage.getItem('token');
@@ -23,19 +21,16 @@ axiosInstance.interceptors.request.use(
   }
 );
 
-// Интерцептор для обработки ответов
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => {
     return response;
   },
   (error) => {
-    // Обработка ошибок аутентификации (401)
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       window.location.href = '/login';
     }
 
-    // Обработка ошибок доступа (403)
     if (error.response?.status === 403) {
       console.error('Доступ запрещён');
     }

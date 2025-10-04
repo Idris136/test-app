@@ -89,7 +89,6 @@
   box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
 }
 
-/* Адаптивность */
 @media (max-width: 768px) {
   .welcome-section {
     padding: 30px 20px;

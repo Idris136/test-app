@@ -10,7 +10,6 @@ interface Rental {
   monthlyPayment: number;
 }
 
-// Страница клиента - информация об аренде
 const ClientRentals: React.FC = () => {
   const [rentals, setRentals] = useState<Rental[]>([]);
   const [loading, setLoading] = useState(true);

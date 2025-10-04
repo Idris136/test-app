@@ -1,4 +1,3 @@
-// Типы для пользователя
 export interface User {
   id: number;
   name: string;
@@ -7,7 +6,6 @@ export interface User {
   organization: string | null;
 }
 
-// Типы для аутентификации
 export interface LoginCredentials {
   email: string;
   password: string;

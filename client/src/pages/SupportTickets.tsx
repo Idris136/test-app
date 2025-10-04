@@ -9,7 +9,6 @@ interface Ticket {
   status: string;
 }
 
-// Страница поддержки - список тикетов
 const SupportTickets: React.FC = () => {
   const [tickets, setTickets] = useState<Ticket[]>([]);
   const [loading, setLoading] = useState(true);

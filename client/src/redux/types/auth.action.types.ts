@@ -1,7 +1,6 @@
 import type { User, LoginCredentials } from '../../types/auth.types';
 import type { Action } from 'redux';
 
-// Action types константы
 export const LOGIN_REQUEST = 'auth/LOGIN_REQUEST';
 export const LOGIN_SUCCESS = 'auth/LOGIN_SUCCESS';
 export const LOGIN_FAILURE = 'auth/LOGIN_FAILURE';
@@ -18,7 +17,6 @@ export const LOAD_USER_REQUEST = 'auth/LOAD_USER_REQUEST';
 export const LOAD_USER_SUCCESS = 'auth/LOAD_USER_SUCCESS';
 export const LOAD_USER_FAILURE = 'auth/LOAD_USER_FAILURE';
 
-// Action interfaces
 export interface LoginRequestAction extends Action<typeof LOGIN_REQUEST> {
   payload: LoginCredentials;
 }
@@ -60,7 +58,6 @@ export interface LoadUserFailureAction extends Action<typeof LOAD_USER_FAILURE> 
   payload: string;
 }
 
-// Union type для всех action types
 export type AuthActionTypes =
   | LoginRequestAction
   | LoginSuccessAction

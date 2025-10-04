@@ -9,19 +9,16 @@ interface ProtectedRouteProps {
   children: React.ReactNode;
 }
 
-// Компонент для защиты маршрутов - требует аутентификации
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
   const dispatch = useAppDispatch();
   const { isAuthenticated, token, loading } = useSelector((state: RootState) => state.auth);
 
-  // Проверка токена при монтировании компонента
   useEffect(() => {
     if (token && !isAuthenticated) {
       dispatch(verifyTokenRequest());
     }
   }, [dispatch, token, isAuthenticated]);
 
-  // Показываем загрузку во время проверки токена
   if (loading) {
     return (
       <div style={{
@@ -35,7 +32,6 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
     );
   }
 
-  // Редирект на страницу входа если не авторизован
   if (!isAuthenticated || !token) {
     return <Navigate to="/login" replace />;
   }

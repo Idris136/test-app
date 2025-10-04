@@ -17,7 +17,6 @@ function* loginSaga(action: types.LoginRequestAction) {
   try {
     const response: AuthResponse = yield call(authApi.login, action.payload);
 
-    // Сохранение токена в localStorage
     localStorage.setItem('token', response.token);
 
     yield put(actions.loginSuccess(response.token, response.user));
@@ -33,7 +32,6 @@ function* logoutSaga() {
   try {
     yield call(authApi.logout);
 
-    // Удаление токена из localStorage
     localStorage.removeItem('token');
 
     yield put(actions.logoutSuccess());
@@ -41,7 +39,6 @@ function* logoutSaga() {
     const apiError = error as ApiError;
     const errorMessage = apiError.response?.data?.error || 'Ошибка при выходе из системы';
 
-    // Даже при ошибке удаляем токен
     localStorage.removeItem('token');
 
     yield put(actions.logoutFailure(errorMessage));
@@ -76,7 +73,7 @@ function* loadUserSaga() {
   }
 }
 
-// Root saga для auth
+// Root saga
 export function* authSaga() {
   yield takeLatest(types.LOGIN_REQUEST, loginSaga);
   yield takeLatest(types.LOGOUT_REQUEST, logoutSaga);

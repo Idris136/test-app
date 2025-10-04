@@ -9,7 +9,6 @@ interface Client {
   status: string;
 }
 
-// Страница менеджера - список клиентов
 const ManagerClients: React.FC = () => {
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);

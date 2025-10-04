@@ -9,7 +9,6 @@ interface AdminStats {
   totalRevenue: number;
 }
 
-// Панель администратора компании
 const AdminDashboard: React.FC = () => {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loading, setLoading] = useState(true);
