@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { loginRequest } from '../redux/actions/auth.actions';
 import type { RootState } from '../redux/reducers';
 import { useAppDispatch } from '../redux/store';
+import Button from '../components/Button';
 import styles from '../styles/LoginPage.module.scss';
 
 const LoginPage: React.FC = () => {
@@ -65,9 +66,9 @@ const LoginPage: React.FC = () => {
 
           {error && <div className={styles.errorMessage}>{error}</div>}
 
-          <button type="submit" className={styles.loginButton} disabled={loading}>
+          <Button type="submit" variant="wide" solidBorder className={styles.loginButton} disabled={loading}>
             {loading ? 'Вход...' : 'Войти'}
-          </button>
+          </Button>
         </form>
 
         <div className={styles.testAccounts}>

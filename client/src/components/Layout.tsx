@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { useAppDispatch } from '../redux/store';
 import type { RootState } from '../redux/reducers';
 import { logoutRequest } from '../redux/actions/auth.actions';
+import Button from './Button';
 import styles from '../styles/Layout.module.scss';
 
 interface LayoutProps {
@@ -58,12 +59,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className={styles.layout}>
       <header className={styles.header}>
         <div className={styles.headerContent}>
-          <h1 className={styles.logo}>CRM Система</h1>
+          <h1 className={styles.logo}>Система</h1>
 
           <nav className={styles.navigation}>
             {getNavigationLinks().map((link) => (
-              <Link key={link.path} to={link.path} className={styles.navLink}>
-                {link.label}
+              <Link key={link.path} to={link.path}>
+                <Button>{link.label}</Button>
               </Link>
             ))}
           </nav>
@@ -71,9 +72,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           <div className={styles.userInfo}>
             <span className={styles.userName}>{user?.name}</span>
             <span className={styles.userRole}>{user && getRoleName(user.role)}</span>
-            <button onClick={handleLogout} className={styles.logoutButton}>
+            <Button onClick={handleLogout}>
               Выход
-            </button>
+            </Button>
           </div>
         </div>
       </header>

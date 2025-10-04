@@ -2,15 +2,17 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #0A0A0F;
 }
 
 .header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #0A0A0F;
   color: white;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 1px solid #1C1C21;
 }
 
 .headerContent {
@@ -27,6 +29,7 @@
   font-size: 24px;
   font-weight: bold;
   margin: 0;
+  color: #FFFFFF;
 }
 
 .navigation {
@@ -34,19 +37,10 @@
   gap: 20px;
   flex: 1;
   justify-content: center;
-}
 
-.navLink {
-  color: white;
-  text-decoration: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  transition: background-color 0.3s;
-  font-weight: 500;
-}
-
-.navLink:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  a {
+    text-decoration: none;
+  }
 }
 
 .userInfo {
@@ -57,29 +51,15 @@
 
 .userName {
   font-weight: 600;
+  color: #FFFFFF;
 }
 
 .userRole {
   padding: 4px 12px;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: #1C1C21;
   border-radius: 12px;
   font-size: 14px;
-}
-
-.logoutButton {
-  padding: 8px 16px;
-  background-color: rgba(255, 255, 255, 0.2);
-  border: 2px solid white;
-  border-radius: 6px;
-  color: white;
-  cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s;
-}
-
-.logoutButton:hover {
-  background-color: white;
-  color: #667eea;
+  color: #A0A0A0;
 }
 
 .mainContent {
@@ -91,11 +71,11 @@
 }
 
 .footer {
-  background-color: #f5f5f5;
+  background-color: #0A0A0F;
   text-align: center;
   padding: 20px;
-  color: #666;
-  border-top: 1px solid #e0e0e0;
+  color: #A0A0A0;
+  border-top: 1px solid #1C1C21;
 }
 
 .footer p {
@@ -117,19 +97,15 @@
   .navigation {
     flex-direction: column;
     gap: 10px;
-  }
 
-  .navLink {
-    text-align: center;
+    button {
+      width: 100%;
+    }
   }
 
   .userInfo {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .logoutButton {
-    width: 100%;
   }
 }
 

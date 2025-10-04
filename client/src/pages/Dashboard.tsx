@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import type { RootState } from '../redux/reducers';
 import Layout from '../components/Layout';
+import Button from '../components/Button';
 import styles from '../styles/Dashboard.module.scss';
 
 const Dashboard: React.FC = () => {
@@ -80,12 +81,13 @@ const Dashboard: React.FC = () => {
 
         {roleLink && (
           <div className={styles.actionSection}>
-            <button
+            <Button
+              variant="wide"
               className={styles.actionButton}
               onClick={() => navigate(roleLink.path)}
             >
               {roleLink.label}
-            </button>
+            </Button>
           </div>
         )}
       </div>
