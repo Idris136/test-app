@@ -1,35 +1,86 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import LoginPage from './pages/LoginPage';
+import Dashboard from './pages/Dashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import ManagerClients from './pages/ManagerClients';
+import ClientRentals from './pages/ClientRentals';
+import SupportTickets from './pages/SupportTickets';
+import ProtectedRoute from './components/ProtectedRoute';
+import RoleBasedRoute from './components/RoleBasedRoute';
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <Router>
+      <Routes>
+        {/* Публичные маршруты */}
+        <Route path="/login" element={<LoginPage />} />
+
+        {/* Защищённые маршруты */}
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Маршруты для администратора */}
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              <RoleBasedRoute allowedRoles={['company_admin']}>
+                <AdminDashboard />
+              </RoleBasedRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Маршруты для менеджера */}
+        <Route
+          path="/manager/clients"
+          element={
+            <ProtectedRoute>
+              <RoleBasedRoute allowedRoles={['manager', 'company_admin']}>
+                <ManagerClients />
+              </RoleBasedRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Маршруты для клиента */}
+        <Route
+          path="/client/rentals"
+          element={
+            <ProtectedRoute>
+              <RoleBasedRoute allowedRoles={['client']}>
+                <ClientRentals />
+              </RoleBasedRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Маршруты для поддержки */}
+        <Route
+          path="/support/tickets"
+          element={
+            <ProtectedRoute>
+              <RoleBasedRoute allowedRoles={['support', 'company_admin']}>
+                <SupportTickets />
+              </RoleBasedRoute>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Редирект на дашборд по умолчанию */}
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+
+        {/* 404 - редирект на дашборд */}
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </Router>
+  );
 }
 
-export default App
+export default App;
